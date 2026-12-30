@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -131,18 +132,9 @@
       background: var(--accent-2);
       color: #091224;
     }
-    .action-box {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.25;
-    }
+    .action-box { display: flex; flex-direction: column; gap: 5px; }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.25; }
 
-    /* Модалка */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -291,23 +283,31 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const STORAGE_KEY = 'sashe_quest_v2';
-    const PHOTO_KEY = 'sashe_photo_v2_';
+    const STORAGE_KEY = 'sashe_quest_v3';
+    const PHOTO_KEY = 'sashe_photo_v3_';
 
     const LEVELS = [
-      { id: 1, title: 'Этап 1', caption: 'С чего всё началось', palette: ['#ff7aa2', '#ffd166', '#2b1e4a'], q: 'Какой момент был самым первым?', opts: ['Случайная встреча', 'Переписка до ночи', 'Общий плейлист'], ans: 0 },
-      { id: 2, title: 'Этап 2', caption: 'Первая прогулка', palette: ['#7ce8ff', '#a78bfa', '#152642'], q: 'Что запомнилось больше всего?', opts: ['Долгие разговоры', 'Кофе по пути', 'Смех без причины'], ans: 0 },
-      { id: 3, title: 'Этап 3', caption: 'Наше место', palette: ['#6ee7b7', '#38bdf8', '#102a38'], q: 'Куда хочется вернуться снова?', opts: ['В тот же дворик', 'На набережную', 'В уютное кафе'], ans: 0 },
-      { id: 4, title: 'Этап 4', caption: 'Локальный мем', palette: ['#fbbf24', '#fb7185', '#34192d'], q: 'Какая фраза сразу вызывает улыбку?', opts: ['Наш внутренний прикол', 'Тот самый стикер', 'Голосовое на 5 минут'], ans: 0 },
-      { id: 5, title: 'Этап 5', caption: 'Саундтрек', palette: ['#c084fc', '#f472b6', '#22143d'], q: 'Какой трек включает воспоминания?', opts: ['Наш общий хит', 'Ночной лоу-фай', 'Старый клип'], ans: 0 },
-      { id: 6, title: 'Этап 6', caption: 'Рядом в трудный день', palette: ['#93c5fd', '#fcd34d', '#172540'], q: 'Что помогало лучше всего?', opts: ['Просто быть рядом', 'Тёплый чай', 'Обнимашки'], ans: 0 },
-      { id: 7, title: 'Этап 7', caption: 'Маленький ритуал', palette: ['#fda4af', '#fde68a', '#381e2c'], q: 'Наш любимый вечерний формат?', opts: ['Фильм и плед', 'Вкусняшки', 'Долгая болтовня'], ans: 0 },
-      { id: 8, title: 'Этап 8', caption: 'Неожиданность', palette: ['#5eead4', '#ffd166', '#112c38'], q: 'Главный сюрприз этого года?', opts: ['Этот мини-квест', 'Спонтанная идея', 'Подарок без повода'], ans: 0 },
-      { id: 9, title: 'Этап 9', caption: 'Кадр навсегда', palette: ['#ff9ebb', '#7ce8ff', '#1b1d3d'], q: 'Готова открыть финальное письмо?', opts: ['Да, открываем', 'Ещё секунду'], ans: 0 },
-      { id: 10, title: 'Финал', caption: 'Для Саши', palette: ['#ffd166', '#ff7aa2', '#1d1433'], q: 'С Новым годом, Саша! Спасибо за каждый момент рядом — пусть впереди будет ещё больше тёплых встреч и поводов улыбаться.', opts: ['Начать сначала'], ans: 0, isFinal: true }
+      { id: 1, title: 'Этап 1', caption: 'Новогодняя ночь', palette: ['#ff7aa2', '#ffd166', '#2b1e4a'], q: 'Где мы встретили Новый год?', opts: ['войновка', 'кпд', 'оборона'], ans: 0 },
+      { id: 2, title: 'Этап 2', caption: 'Вместе', palette: ['#7ce8ff', '#a78bfa', '#152642'], q: 'Сколько мы вместе?', opts: ['год', 'полтора года', 'год и 7 месяцев'], ans: 1 },
+      { id: 3, title: 'Этап 3', caption: 'Коробки и ключи', palette: ['#6ee7b7', '#38bdf8', '#102a38'], q: 'Сколько мы переезжали?', opts: ['3 раза', '5 раз', '4 раза'], ans: 1 },
+      { id: 4, title: 'Этап 4', caption: 'Главное признание', palette: ['#fbbf24', '#fb7185', '#34192d'], q: 'Как сильно я люблю тебя?', opts: ['очень сильно', 'бесконечно', 'нереально'], ans: 1 },
+      { id: 5, title: 'Этап 5', caption: 'Блонд-эра', palette: ['#c084fc', '#f472b6', '#22143d'], q: 'Сколько ты красила меня в белый?', opts: ['2 недели', '3 недели', '1 неделя'], ans: 0 },
+      { id: 6, title: 'Этап 6', caption: 'За кадром', palette: ['#93c5fd', '#fcd34d', '#172540'], q: 'Кто помогал нам делать эту фотографию?', opts: ['Влад', 'Пальгунов', 'Соня', 'Анжела'], ans: 2 },
+      { id: 7, title: 'Этап 7', caption: 'Музыка', palette: ['#fda4af', '#fde68a', '#381e2c'], q: 'Чей был этот концерт?', opts: ['cupsize 2025 год', 'темный принц', 'cupsize 2026 год'], ans: 2 },
+      { id: 8, title: 'Этап 8', caption: 'Наш день', palette: ['#5eead4', '#ffd166', '#112c38'], q: 'Когда у нас свадьба была?', opts: ['месяц назад', '2 месяца назад', 'недавно'], ans: 1 },
+      { id: 9, title: 'Этап 9', caption: 'Наша команда', palette: ['#ff9ebb', '#7ce8ff', '#1b1d3d'], q: 'Сколько нас в семье?', opts: ['2', '3', '4'], ans: 1 },
+      {
+        id: 10,
+        title: 'Финал',
+        caption: 'Для Саши',
+        palette: ['#ffd166', '#ff7aa2', '#1d1433'],
+        q: 'С Новым годом, Саша! Спасибо за каждый переезд, кадр, концерт и тёплый день рядом.',
+        opts: ['Начать сначала'],
+        ans: 0,
+        isFinal: true
+      }
     ];
 
-    // Змейка из 10 точек в логических координатах 520x360
     const WORLD_W = 520;
     const WORLD_H = 360;
     const waypoints = [
@@ -377,21 +377,18 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-      // Звёзды и снег
       stars.forEach((s) => {
         const alpha = 0.35 + 0.65 * Math.abs(Math.sin(tick * 0.03 + s.phase));
         ctx.fillStyle = `rgba(226, 242, 255, ${alpha.toFixed(2)})`;
         ctx.fillRect(s.x, s.y, s.r * 1.6, s.r * 1.6);
       });
 
-      // Мягкие холмы
       ctx.fillStyle = '#101d38';
       ctx.beginPath();
       ctx.ellipse(130, WORLD_H + 10, 210, 62, 0, 0, Math.PI * 2);
       ctx.ellipse(400, WORLD_H + 18, 220, 68, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Гирлянда сверху
       ctx.strokeStyle = 'rgba(255,255,255,0.18)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -440,7 +437,6 @@
           ctx.fill();
         }
 
-        // Маяк / сундук
         ctx.fillStyle = done ? '#2dd4bf' : unlocked ? '#ffd166' : '#334155';
         ctx.strokeStyle = '#090d1a';
         ctx.lineWidth = 3;
@@ -459,13 +455,11 @@
 
     function drawPlayer() {
       const bob = Math.sin(tick * 0.16) * 2.2;
-      // Тень
       ctx.fillStyle = 'rgba(0,0,0,0.4)';
       ctx.beginPath();
       ctx.ellipse(state.x, state.y + 18, 12, 5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Тело
       ctx.fillStyle = '#ff7aa2';
       ctx.strokeStyle = '#090d1a';
       ctx.lineWidth = 2.5;
@@ -474,7 +468,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Голова + шапка
       ctx.fillStyle = '#fde68a';
       ctx.beginPath();
       ctx.roundRect(state.x - 9, state.y - 19 + bob, 18, 15, 5);
@@ -490,7 +483,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Глаза
       ctx.fillStyle = '#090d1a';
       const eyeOffset = state.facing * 2.5;
       ctx.fillRect(state.x - 4 + eyeOffset, state.y - 13 + bob, 3, 4);
@@ -531,7 +523,6 @@
       g.fillStyle = bg;
       g.fillRect(0, 0, c.width, c.height);
 
-      // Пиксельные лучи и звёзды
       g.fillStyle = c1;
       g.globalAlpha = 0.28;
       g.beginPath();
@@ -544,7 +535,6 @@
         g.fillRect((i * 53) % c.width, (i * 37) % c.height, 6, 6);
       }
 
-      // Центральный символ этапа
       g.fillStyle = c2;
       g.beginPath();
       g.roundRect(116, 54, 88, 88, 16);
